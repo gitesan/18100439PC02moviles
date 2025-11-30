@@ -1,0 +1,41 @@
+package com.example.practica18100439pc02moviles.presentation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+
+@Composable
+fun HomeScreen(viewModel: GameViewModel, nav: NavHostController) {
+
+    var cardCount by remember { mutableStateOf(2) }
+
+    LaunchedEffect(Unit) {
+        viewModel.createDeck()
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text("¿Cuántas cartas quieres?", fontSize = 20.sp)
+
+        Slider(
+            value = cardCount.toFloat(),
+            onValueChange = { cardCount = it.toInt() },
+            valueRange = 2f..5f,
+            steps = 2
+        )
+
+        Text("Elegiste: $cardCount cartas")
+
+        Button(
+            onClick = {
+                viewModel.drawCards(cardCount)
+                nav.navigate("result")
+            },
+            modifier = Modifier.fillMaxWidth().padding(top = 20.dp)
+        ) {
+            Text("Jugar")
+        }
+    }
+}

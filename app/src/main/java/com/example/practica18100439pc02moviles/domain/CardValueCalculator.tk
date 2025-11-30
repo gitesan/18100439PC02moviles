@@ -1,0 +1,13 @@
+package com.example.practica18100439pc02moviles.domain
+
+object CardValueCalculator {
+    fun getCardValue(value: String): Int = when (value) {
+        "ACE" -> 11
+        "KING", "QUEEN", "JACK" -> 10
+        else -> value.toIntOrNull() ?: 0
+    }
+
+    fun calculateTotal(cards: List<Card>): Int {
+        return cards.sumOf { getCardValue(it.value) }
+    }
+}

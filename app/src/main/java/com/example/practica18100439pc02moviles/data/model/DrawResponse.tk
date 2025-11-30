@@ -1,0 +1,15 @@
+package com.example.practica18100439pc02moviles.data.model
+
+data class DrawResponse (
+    val success: Boolean,
+    val cards: List<Card>,
+    val deck_id: String,
+    val remaining: Int
+)
+
+data class Card(
+    val code: String,
+    val value: String,
+    val suit: String,
+    val image: String
+)

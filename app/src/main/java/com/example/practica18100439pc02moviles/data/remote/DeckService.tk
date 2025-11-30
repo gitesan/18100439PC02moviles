@@ -1,0 +1,11 @@
+package com.example.practica18100439pc02moviles.data.remote
+
+object DeckService {
+    val api: DeckApi by lazy {
+        Retrofit.Builder()
+            .baseUrl("https://deckofcardsapi.com/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(DeckApi::class.java)
+    }
+}

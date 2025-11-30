@@ -1,0 +1,36 @@
+package com.example.practica18100439pc02moviles.presentation
+
+class GameViewModel : ViewModel() {
+
+    var deckId by mutableStateOf("")
+    var playerCards by mutableStateOf<List<Card>>(emptyList())
+    var playerScore by mutableStateOf(0)
+    var machineScore by mutableStateOf((16..21).random())
+    var winner by mutableStateOf("")
+
+    fun createDeck() {
+        viewModelScope.launch {
+            val response = DeckService.api.createDeck()
+            deckId = response.deck_id
+        }
+    }
+
+    fun drawCards(count: Int) {
+        viewModelScope.launch {
+            val response = DeckService.api.drawCards(deckId, count)
+            playerCards = response.cards
+            playerScore = CardValueCalculator.calculateTotal(playerCards)
+            evaluateWinner()
+        }
+    }
+
+    private fun evaluateWinner() {
+        winner = when {
+            playerScore > 21 -> "Máquina gana"
+            machineScore > 21 -> "Jugador gana"
+            playerScore > machineScore -> "Jugador gana"
+            machineScore > playerScore -> "Máquina gana"
+            else -> "Empate"
+        }
+    }
+}

@@ -1,0 +1,28 @@
+package com.example.practica18100439pc02moviles.presentation
+
+import androidx.compose.runtime.Composable
+
+@Composable
+fun ResultScreen(viewModel: GameViewModel) {
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp)
+    ) {
+        Text("Tus cartas:", fontSize = 22.sp)
+
+        LazyRow {
+            items(viewModel.playerCards) { card ->
+                Image(
+                    painter = rememberAsyncImagePainter(card.image),
+                    contentDescription = null,
+                    modifier = Modifier.size(100.dp)
+                )
+            }
+        }
+
+        Text("Tu puntaje: ${viewModel.playerScore}", fontSize = 22.sp, modifier = Modifier.padding(top = 16.dp))
+        Text("Puntaje máquina: ${viewModel.machineScore}", fontSize = 22.sp)
+
+        Text("Resultado: ${viewModel.winner}", fontSize = 26.sp, modifier = Modifier.padding(top = 20.dp))
+    }
+}

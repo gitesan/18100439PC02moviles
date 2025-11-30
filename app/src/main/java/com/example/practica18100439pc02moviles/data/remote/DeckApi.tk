@@ -1,0 +1,12 @@
+package com.example.practica18100439pc02moviles.data.remote
+
+interface DeckApi {
+    @GET("api/deck/new/shuffle/?deck_count=1")
+    suspend fun createDeck(): DeckResponse
+
+    @GET("api/deck/{deckId}/draw/")
+    suspend fun drawCards(
+        @Path("deckId") deckId: String,
+        @Query("count") count: Int
+    ): DrawResponse
+}

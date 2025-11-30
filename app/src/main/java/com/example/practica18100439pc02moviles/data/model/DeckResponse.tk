@@ -1,0 +1,8 @@
+package com.example.practica18100439pc02moviles.data.model
+
+class DeckResponse {
+    val success: Boolean,
+    val deck_id: String,
+    val remaining: Int,
+    val shuffled: Boolean
+}
